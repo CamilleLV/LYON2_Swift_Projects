@@ -18,6 +18,9 @@ class ViewController: UIViewController, MKMapViewDelegate {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        //AJOUT FINAL POUR QUE LE DELEGATE DE LA MAP C'EST SOI-meme
+        maMap.delegate = self
         // Do any additional setup after loading the view.
     }
 
@@ -32,7 +35,7 @@ class ViewController: UIViewController, MKMapViewDelegate {
         tabLignes = monChampTexte.text.components(separatedBy: .newlines)
         for i in tabLignes{
             print(i)
-            var tabInfos = i.components(separatedBy: " ")
+            let tabInfos = i.components(separatedBy: " ")
             if tabInfos.count < 4 {
                 continue
             }
@@ -53,8 +56,9 @@ class ViewController: UIViewController, MKMapViewDelegate {
         
     }
     
-    func mapView(mapView : MKMapView, viewForAnnotation annotation : MKAnnotation) -> MKAnnotationView? {
-        var resultat = MKAnnotationView ( annotation : annotation , reuseIdentifier : "Lightning ")
+    func mapView(_ mapView: MKMapView, viewFor annotation: any MKAnnotation) -> MKAnnotationView? {
+        var resultat = MKAnnotationView ( annotation : annotation , reuseIdentifier : "Lightning")
+        resultat.image = UIImage(named: "lightningIconColor0.png")
         return resultat
     }
     
